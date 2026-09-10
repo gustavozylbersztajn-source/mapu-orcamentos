@@ -1294,7 +1294,6 @@ def populate_excel(data, client_path, slug, calcs, prices=None):
         cc_rate    = prices.get("cc_rate", 0.04)
         cells   = {
             "B5": pax["adults"], "B6": pax["infants"],
-            "B15": 0, "B16": 0, "B17": 0, "B18": 0, "B19": 0, "B20": 0,
             "B24": 0, "B25": 0, "B26": 0, "B27": 0,
             "C12": cc_rate,
             # Zera adição indevida de comissão no jantar
