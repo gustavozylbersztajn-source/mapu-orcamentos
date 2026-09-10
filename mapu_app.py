@@ -397,8 +397,8 @@ if submitted:
         errors.append("Selecione ao menos uma cabana.")
     if checkout <= checkin:
         errors.append("Check-out deve ser após check-in.")
-    if 0 < (checkout - checkin).days < 2:
-        errors.append("Mínimo de 2 noites.")
+    if 0 < (checkout - checkin).days < min_nights:
+        errors.append(f"Mínimo de {min_nights} noite(s).")
 
     if errors:
         for e in errors:
