@@ -100,45 +100,23 @@ _DEFAULT_MEAL_PRICES = {
 def _load_meal_prices():
     return _DEFAULT_MEAL_PRICES
 
+# CABIN_MAP — migrado pro template V2 em 10/set/2026 (ver [[project_mapu_planilha_v2]]).
+# V2 tem UMA única aba "flex" por cabana (BUDGET COIGUE / BUDGET NIRE / BUDGET CHAITEN /
+# BUDGET CORCOVADO — sem sufixo de composição) que aceita qualquer (adultos, crianças)
+# direto em B5/B6: os toggles de taxa extra (B24-B27) e o preço por temporada (C24-C27)
+# já são fórmulas dentro da própria aba (mesmo padrão que a "BUDGET NIRE 2" da V1 já usava
+# pra várias composições — aqui generalizado pras 4 cabanas). BUDGET RESUMO da V2 também
+# caiu pra 4 colunas fixas (C=COIGUE, D=NIRE, E=CHAITEN, F=CORCOVADO), uma por cabana.
+# Formato antigo (composição→coluna/aba, usado pela V1) não existe mais aqui — se o
+# template ativo (find_template) algum dia voltar a apontar pra V1, este mapeamento não
+# funciona (as abas "BUDGET NIRE 2+1" etc. da V1 não têm equivalente aqui) e populate_excel
+# vai silenciosamente pular as cabanas (sheet_name not in sheet_map). Ver decisão sobre
+# find_template() nos comentários daquela função.
 CABIN_MAP = {
-    "COIGUE": {
-        (1, 0): ("C", "BUDGET COIGUE 1"),
-        (2, 0): ("D", "BUDGET COIGUE 2"),
-    },
-    "NIRE": {
-        (1, 0): ("F", "BUDGET NIRE 1"),
-        (2, 0): ("G", "BUDGET NIRE 2"),
-        (2, 1): ("H", "BUDGET NIRE 2+1"),
-        (2, 2): ("I", "BUDGET NIRE 2+2"),
-        # 1 a 4 adultos = sempre a mesma aba/preço plano (regra 26/ago/2026, ver _needs_extra_fee);
-        # (3,0) e (5,0) adicionados pra não cair no fallback (adults,0) sem entrada e sumir a aba.
-        (3, 0): ("G", "BUDGET NIRE 2"),
-        (4, 0): ("G", "BUDGET NIRE 2"),
-        (5, 0): ("G", "BUDGET NIRE 2"),
-        (3, 2): ("G", "BUDGET NIRE 2"),
-        (2, 3): ("G", "BUDGET NIRE 2"),
-        (1, 4): ("G", "BUDGET NIRE 2"),
-    },
-    "CHAITEN": {
-        (1, 0): ("J", "BUDGET CHAITEN 1"),
-        (2, 0): ("K", "BUDGET CHAITEN 2"),
-        (3, 0): ("L", "BUDGET CHAITEN 3"),
-        (2, 1): ("M", "BUDGET CHAITEN 2+1"),
-        (2, 2): ("N", "BUDGET CHAITEN 2+2"),
-    },
-    "CORCOVADO": {
-        (1, 0): ("O", "BUDGET CORCOVADO 1"),
-        (2, 0): ("P", "BUDGET CORCOVADO 2"),
-        (2, 1): ("Q", "BUDGET CORCOVADO 2+1"),
-        (2, 2): ("R", "BUDGET CORCOVADO 2+2"),
-        (2, 3): ("S", "BUDGET CORCOVADO 2+3"),
-        (3, 0): ("T", "BUDGET CORCOVADO 3"),
-        (3, 1): ("U", "BUDGET CORCOVADO 3+1"),
-        (3, 2): ("V", "BUDGET CORCOVADO 3+2"),
-        (4, 0): ("W", "BUDGET CORCOVADO 4"),
-        (4, 1): ("X", "BUDGET CORCOVADO 4+1"),
-        (5, 0): ("Y", "BUDGET CORCOVADO 5"),
-    },
+    "COIGUE":    ("C", "BUDGET COIGUE"),
+    "NIRE":      ("D", "BUDGET NIRE"),
+    "CHAITEN":   ("E", "BUDGET CHAITEN"),
+    "CORCOVADO": ("F", "BUDGET CORCOVADO"),
 }
 
 BASEPAX_ROWS = {
@@ -646,6 +624,21 @@ def _find_template_dropbox():
 
 
 def find_template(checkin_year):
+    # Migração V1→V2 (10/set/2026, ver [[project_mapu_planilha_v2]]): decidiu-se NÃO reescrever
+    # a lógica de busca abaixo pra apontar pra um nome de arquivo novo (ex: ANOMESDIA_nomecliente_V2.xlsx).
+    # Em vez disso, o CONTEÚDO da V2 foi copiado por cima de "planilha_orcamentos_python.xlsx"
+    # (2027/template/ e assets/templates/), mantendo o nome — que já é o primeiro da lista de busca
+    # abaixo e é também o único caminho que _find_template_dropbox() baixa da nuvem (linha ~601).
+    # Isso evita ter que duplicar a decisão em 3 lugares (busca local, bundled, Dropbox) e evita
+    # qualquer risco de um deploy antigo (nuvem) continuar servindo a V1 por engano.
+    # Backup do conteúdo anterior (V1) em 2027/template/backups/planilha_orcamentos_python.xlsx_PRE_V2MIGRATION_*.xlsx
+    # e 2027/template/backups/assets_templates_planilha_orcamentos_python.xlsx_PRE_V2MIGRATION_*.xlsx.
+    # ANOMESDIA_nomecliente.xlsx (V1) continua intocado no disco como referência/fallback histórico,
+    # mas NÃO é mais compatível com o CABIN_MAP atual (que só conhece as abas flex da V2) — se algum
+    # dia essa busca cair nele (ou no fallback FOLDERS/1.ORCAMENTO abaixo), populate_excel() vai
+    # silenciosamente pular cabanas em vez de gerar um Excel errado. Na prática isso está inalcançável
+    # hoje: 2027/template/ é a única pasta "template" que existe no projeto e sempre entra em
+    # search_years (linha abaixo), e planilha_orcamentos_python.xlsx sempre existe nela.
     # Nuvem: tenta baixar o template ao vivo do Dropbox; cai pro bundled se falhar
     bundled = _ASSETS / "templates" / "planilha_orcamentos_python.xlsx"
     if IS_CLOUD:
@@ -659,9 +652,12 @@ def find_template(checkin_year):
             p = ORCAMENTOS / str(y) / "template" / name
             if p.exists():
                 return p
-    p = ORCAMENTOS / "FOLDERS" / "1.ORCAMENTO" / "ANOMESDIA_nomecliente.xlsx"
-    if p.exists():
-        return p
+    # Fallback legado, praticamente inalcançável (ver comentário acima) — mas se cair aqui,
+    # prefere a V2 quando disponível em vez de silenciosamente voltar pra V1.
+    for name in ["ANOMESDIA_nomecliente_V2.xlsx", "ANOMESDIA_nomecliente.xlsx"]:
+        p = ORCAMENTOS / "FOLDERS" / "1.ORCAMENTO" / name
+        if p.exists():
+            return p
     return bundled if bundled.exists() else None
 
 
@@ -1088,8 +1084,11 @@ def _hide_inactive_budget_cols(xml_str, active_cols):
         if not mn or not mx:
             return tag
         col_min, col_max = int(mn.group(1)), int(mx.group(1))
-        # só atua nas colunas de cabana (C=3 a Y=25)
-        if col_min < 3 or col_max > 25:
+        # só atua nas colunas de cabana da BUDGET RESUMO. V2 (10/set/2026): 4 colunas fixas,
+        # uma por cabana (C=COIGUE a F=CORCOVADO) — não mais uma por composição (era C=3 a Y=25
+        # na V1). Restringir a faixa evita tocar em colunas de outras áreas da aba (G em diante:
+        # "GANHO COMISSÃO", etc.) que na V2 não têm mais relação com toggle de cabana.
+        if col_min < 3 or col_max > 6:
             return tag
         # se range multi-coluna, expande em cols individuais para ocultar seletivamente
         base = re.sub(r'\s+hidden="[^"]*"', "", tag)
@@ -1223,22 +1222,29 @@ def populate_excel(data, client_path, slug, calcs, prices=None):
 
     active_cols = []
     if "BUDGET RESUMO" in sheet_map:
-        flags = {f"{col}8": 0 for col in "CDEFGHIJKLMNOPQRSTUVWXY"}
-        for cabin, pax in data["cabins"].items():
-            key = (pax["adults"], pax["infants"])
-            cm  = CABIN_MAP.get(cabin, {})
-            if key not in cm:
-                key = (pax["adults"], 0)
-            if key in cm:
-                col, _ = cm[key]
+        # V2 (10/set/2026): BUDGET RESUMO tem só 4 colunas, uma por cabana (C..F) — não mais
+        # uma por composição (era C..Y na V1). CABIN_MAP agora mapeia cabana → (coluna, aba)
+        # diretamente, sem chave de composição.
+        flags = {f"{col}8": 0 for col in "CDEF"}
+        for cabin in data["cabins"]:
+            if cabin in CABIN_MAP:
+                col, _ = CABIN_MAP[cabin]
                 flags[f"{col}8"] = 1
                 active_cols.append(col)
-        # C23: comissão agência — 0 para reserva direta, taxa do PLANNER (ou override do admin) se com agência
+        # C19 ("taxa agência"): 0 para reserva direta, taxa do PLANNER (ou override do admin) se com agência
+        # E19 ("taxa SUMUP"/cartão): taxa de cartão vigente
+        # (endereços corrigidos 10/set/2026, na migração V1→V2 — o código anterior escrevia em
+        #  C23/C24. C23 é uma célula órfã sem nenhuma fórmula dependendo dela em nenhum dos dois
+        #  templates; C24 é a fórmula de "TOTAL COM AGÊNCIA EM CASH" da coluna COIGUE — escrever
+        #  ali sobrescrevia essa fórmula com a taxa de cartão, corrompendo o total daquela coluna.
+        #  Bug pré-existente também na V1, mesmos endereços; corrigido aqui porque este bloco
+        #  precisava ser reescrito de qualquer forma pra V2. C19/E19 são as células corretas —
+        #  confirmado que "taxa agência"/"taxa SUMUP" ficam nessas posições em AMBOS os templates.)
         _agency_rate = data.get("agency_rate_override")
         if _agency_rate is None:
             _agency_rate = prices.get("agency_rate", 0.20)
-        flags["C23"] = _agency_rate if data.get("agency") else 0
-        flags["C24"] = prices.get("cc_rate", 0.04)
+        flags["C19"] = _agency_rate if data.get("agency") else 0
+        flags["E19"] = prices.get("cc_rate", 0.04)
         updates[sheet_map["BUDGET RESUMO"]] = flags
 
     if "BASE PAX" in sheet_map:
@@ -1275,13 +1281,9 @@ def populate_excel(data, client_path, slug, calcs, prices=None):
 
     active_sheet_names = []
     for cabin, pax in data["cabins"].items():
-        key = (pax["adults"], pax["infants"])
-        cm  = CABIN_MAP.get(cabin, {})
-        if key not in cm:
-            key = (pax["adults"], 0)
-        if key not in cm:
+        if cabin not in CABIN_MAP:
             continue
-        _, sheet_name = cm[key]
+        _, sheet_name = CABIN_MAP[cabin]
         if sheet_name not in sheet_map:
             continue
         active_sheet_names.append(sheet_name)
@@ -1307,7 +1309,14 @@ def populate_excel(data, client_path, slug, calcs, prices=None):
         }
         cells["B25" if needs_extra else "B24"] = 1 if nights <= 6 else 0
         cells["B27" if needs_extra else "B26"] = 1 if nights > 6  else 0
-        adj = data.get("adjustments", {}).get(cabin, 0)
+        adj = data.get("adjustments", {}).get(cabin)
+        if adj is None:
+            # Sem ajuste específico da cabana: usa o desconto extra global do app (mesmo
+            # que reduz o total do PDF) como fallback, pra planilha não ficar sem desconto
+            # nenhum quando o usuário só usa o campo "Desconto extra (%)" da tela principal.
+            # extra_discount_pct é positivo = desconto; adjustments usa o inverso (negativo
+            # = desconto, positivo = sobretarifa) — por isso o sinal trocado abaixo.
+            adj = -(data.get("extra_discount_pct", 0) or 0)
         if adj:
             f_val = -adj  # Excel: G = E*(1-F) → F negativo = sobretarifa, F positivo = desconto
             cells["F24"] = f_val
