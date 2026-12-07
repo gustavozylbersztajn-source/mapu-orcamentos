@@ -30,7 +30,7 @@ def build(xlsx, out, termos=True):
     data = pp.build_data(xlsx)
     c = pp.build_calcs(xlsx, data)
     cal, res, bp, rs = pp.read_workbook(xlsx)
-    total, cc_total = c["total"], round(rs["E29"].value)
+    total = round(rs["E29"].value)  # total no cartão (planilha); à vista não é exibido
     pax = data["total_adults"] + data["total_infants"]
     t = m.TRANSLATIONS["pt"]
     W, H = 297.0, 210.0
@@ -66,22 +66,20 @@ def build(xlsx, out, termos=True):
         name = str(res[f"{col}9"].value).strip()
         if name not in data["cabins"]:
             continue
-        cab = round(res[f"{col}21"].value)
+        cab = round(res[f"{col}22"].value)
         n = sum(data["cabins"][name].values())
         txt(LX, y, LW * .40, f"Cabana {name.capitalize()}  ·  {n:02d} pax")
         txt(LX + LW * .40, y, LW * .30, m.fmt_clp(cab), align="R")
         txt(LX + LW * .70, y, LW * .30, m.fmt_clp(cab / n), align="R")
         y += 4.8
     y += 5
-    pdf.set_fill_color(*m._BOX); pdf.rect(LX - 2, y, LW + 2, 22, "F")
+    pdf.set_fill_color(*m._BOX); pdf.rect(LX - 2, y, LW + 2, 18, "F")
     txt(LX, y + 2, 40, "TOTAL DO GRUPO", "Heavy", 8, m._WHITE, h=5)
-    txt(LX, y + 6.8, 40, "Pesos Chilenos · à vista", "Medium", 5.5, m._GL, h=3)
+    txt(LX, y + 6.8, 40, "Pesos Chilenos", "Medium", 5.5, m._GL, h=3)
     txt(LX, y + 1, LW - 2, m.fmt_clp(total), "Disp", 17, m._WHITE, "R", 11)
-    txt(LX, y + 13, LW * .5, "POR PESSOA (à vista)", "Heavy", 7, m._GL, h=4)
+    txt(LX, y + 13, LW * .5, "POR PESSOA", "Heavy", 7, m._GL, h=4)
     txt(LX + LW * .5, y + 13, LW * .5 - 2, m.fmt_clp(total / pax), "Heavy", 9, m._WHITE, "R", 4)
-    txt(LX, y + 17.5, LW * .5, "NO CARTÃO (grupo)", "Heavy", 7, m._GL, h=4)
-    txt(LX + LW * .5, y + 17.5, LW * .5 - 2, m.fmt_clp(cc_total), "Heavy", 9, m._WHITE, "R", 4)
-    y += 27
+    y += 23
     y = para(LX, y, LW, "Valores em pesos chilenos (CLP) para o programa completo ao lado. A diferença entre cabanas refere-se apenas à hospedagem.", 7)
     usd = total / data["exchange"]
     y += 3
