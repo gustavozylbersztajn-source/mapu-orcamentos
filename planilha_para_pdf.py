@@ -101,7 +101,8 @@ def build_data(xlsx, lang="pt", agency=False, exchange=None):
     for col in "CDEF":
         name = res[f"{col}9"].value
         a, k = int(_num(res[f"{col}5"].value)), int(_num(res[f"{col}6"].value))
-        if name and a + k > 0:
+        ativa = res[f"{col}8"].value  # SIM = 1 / NÃO = 0
+        if name and a + k > 0 and ativa != 0:
             cabins[str(name).strip()] = {"adults": a, "infants": k}
 
     extras_sel = {}

@@ -52,7 +52,7 @@ def build(xlsx, out, termos=True):
     txt(0, 11, W, "PROPOSTA · MAPU LODGE", "Heavy", 9, m._GL, "C", 4)
     txt(0, 17, W, "WILD PATAGÔNIA 2027", "Disp", 27, m._WHITE, "C", 12)
     sub = (f"CHECK-IN {m.date_fmt(data['checkin'], 'pt')}  ·  CHECK-OUT {m.date_fmt(data['checkout'], 'pt')}  ·  "
-           f"{data['nights']} NOITES  ·  {pax} ADULTOS EM {len(data['cabins'])} CABANAS")
+           f"{data['nights']} NOITES  ·  {pax} ADULTOS EM {len(data['cabins'])} " + ("CABANA" if len(data['cabins']) == 1 else "CABANAS"))
     txt(0, 32, W, sub, "Heavy", 8, m._GL, "C", 4)
     pdf.set_draw_color(*m._LINE); pdf.line(20, 40, W - 20, 40)
 
@@ -80,7 +80,7 @@ def build(xlsx, out, termos=True):
     txt(LX, y + 13, LW * .5, "POR PESSOA", "Heavy", 7, m._GL, h=4)
     txt(LX + LW * .5, y + 13, LW * .5 - 2, m.fmt_clp(total / pax), "Heavy", 9, m._WHITE, "R", 4)
     y += 23
-    y = para(LX, y, LW, "Valores em pesos chilenos (CLP) para o programa completo ao lado. A diferença entre cabanas refere-se apenas à hospedagem.", 7)
+    y = para(LX, y, LW, "Valores em pesos chilenos (CLP) para o programa completo ao lado." + ("" if len(data["cabins"]) == 1 else " A diferença entre cabanas refere-se apenas à hospedagem."), 7)
     usd = total / data["exchange"]
     y += 3
     txt(LX, y, LW * .6, f"Equivalente em USD (câmbio {data['exchange']} CLP/USD)", "Heavy", 6.8)
@@ -97,7 +97,7 @@ def build(xlsx, out, termos=True):
     # DIREITA — incluído / não incluído / pagamento
     RX, RW = 222, W - 20 - 222
     y = sec(RX, 46, RW, "INCLUÍDO")
-    for s in INCLUIDO:
+    for s in [x.replace('cabanas indicadas', 'cabana indicada') if len(data['cabins']) == 1 else x for x in INCLUIDO]:
         y = para(RX, y, RW, "· " + s, 7.5, 3.6) + 0.8
     y = sec(RX, y + 4, RW, "NÃO INCLUÍDO")
     for s in NAO_INCLUIDO:
