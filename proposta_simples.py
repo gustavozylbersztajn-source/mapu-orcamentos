@@ -13,11 +13,11 @@ import gerar_orcamento as m
 import planilha_para_pdf as pp
 
 PROGRAMA = [
-    ("SEG 25/10", "Chegada", "Voo Buenos Aires > Esquel e traslado ao lodge. Almoço Nanty Fall e, se houver tempo, Campo de Tulipas. Check-in, jantar de boas-vindas e fogata."),
-    ("TER 26/10", "Lago Lonconao e cavalgada", "Café da manhã. Descida ao Lago Lonconao. Almoço no MAPU. Cavalgada ao Lago Las Rosas. Jantar e fogata."),
-    ("QUA 27/10", "Rio e cerveja", "Café da manhã. Descida do rio de barco + almoço (lancha Yelcho). Degustação de cerveja. Jantar e fogata."),
-    ("QUI 28/10", "Rafting e Futa", "Café da manhã. Rafting Puente a Puente. Almoço na Antigua Casona. Futa Tour e relax no MAPU. Jantar degustação."),
-    ("SEX 29/10", "Despedida", "Café da manhã, check-out e traslado MAPU > Esquel para o voo de volta."),
+    ("DIA 1", "25/10", "Voo Buenos Aires > Esquel e traslado ao lodge. Almoço Nanty Fall e, se houver tempo, Campo de Tulipas. Check-in, jantar de boas-vindas e fogata."),
+    ("DIA 2", "26/10", "Café da manhã. Descida ao Lago Lonconao. Almoço no MAPU. Cavalgada ao Lago Las Rosas. Jantar e fogata."),
+    ("DIA 3", "27/10", "Café da manhã. Descida do rio de barco + almoço (lancha Yelcho). Degustação de cerveja. Jantar e fogata."),
+    ("DIA 4", "28/10", "Café da manhã. Rafting Puente a Puente. Almoço na Antigua Casona. Futa Tour e relax no MAPU. Jantar degustação."),
+    ("DIA 5", "29/10", "Café da manhã, check-out e traslado MAPU > Esquel para o voo de volta."),
 ]
 INCLUIDO = ["4 noites nas cabanas indicadas", "Café da manhã, almoços e jantares do programa",
             "Bebidas, fogatas e degustação de cerveja",
@@ -89,10 +89,10 @@ def build(xlsx, out, termos=True):
     # MEIO — programa
     MX, MW = 112, 100
     y = sec(MX, 46, MW, "PROGRAMA DIA A DIA")
-    for dia, titulo, desc in PROGRAMA:
-        txt(MX, y, 22, dia, "Heavy", 8, m._WHITE)
-        txt(MX + 24, y, MW - 24, titulo, "Heavy", 8, m._WHITE)
-        y = para(MX + 24, y + 4.6, MW - 24, desc, 7.5, 3.6) + 3.2
+    for dia, data_dia, desc in PROGRAMA:
+        txt(MX, y, 22, dia, "Heavy", 9, m._WHITE)
+        txt(MX, y + 4.6, 22, data_dia, "Medium", 7.5, m._GL)
+        y = max(para(MX + 24, y + 0.4, MW - 24, desc, 7.5, 3.6), y + 9.5) + 4
 
     # DIREITA — incluído / não incluído / pagamento
     RX, RW = 222, W - 20 - 222
