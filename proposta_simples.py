@@ -13,7 +13,7 @@ import gerar_orcamento as m
 import planilha_para_pdf as pp
 
 PROGRAMA = [
-    ("DIA 1", "25/10", "Voo Buenos Aires > Esquel e traslado ao lodge. Almoço Nanty Fall e, se houver tempo, Campo de Tulipas. Check-in, jantar de boas-vindas e fogata."),
+    ("DIA 1", "25/10", "Voo Buenos Aires > Esquel e traslado ao lodge. Almoço na vinícola Nanty Fall com degustação de vinho e, se houver tempo, Campo de Tulipas. Check-in, jantar de boas-vindas e fogata."),
     ("DIA 2", "26/10", "Café da manhã. Descida ao Lago Lonconao. Almoço no MAPU. Cavalgada ao Lago Las Rosas. Jantar e fogata."),
     ("DIA 3", "27/10", "Café da manhã. Descida do rio de barco + almoço (lancha Yelcho). Degustação de cerveja. Jantar e fogata."),
     ("DIA 4", "28/10", "Café da manhã. Rafting Puente a Puente. Almoço na Antigua Casona. Futa Tour e relax no MAPU. Jantar degustação."),
