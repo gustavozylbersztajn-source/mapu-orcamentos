@@ -1,19 +1,22 @@
-# MAPU · Atividades (sistema de inscrições independente)
+# MAPU · Atividades (sistema de reservas independente)
 
 Sistema próprio do MAPU. **Não tem ligação com o sistema do Mitch** (outra planilha, outro script, outra página).
 
-## Colocar no ar (uma vez)
-1. Crie uma planilha Google nova (ex.: "MAPU Atividades").
-2. Extensões → Apps Script. Cole o conteúdo de `Code.gs` no arquivo `Código.gs`.
-3. Crie um arquivo HTML chamado `Index` e cole o conteúdo de `Index.html`.
-4. Salve, recarregue a planilha e use o menu **MAPU Atividades → 1ª vez: configurar planilha** (autorize quando pedir).
-5. Implantar → Nova implantação → App da Web. Executar como: você. Quem pode acessar: qualquer pessoa. Copie o link: é a página de reservas.
+Planilha: "MAPU Atividades - Reservas" (conta Google do MAPU). A página de reservas grava direto nela.
 
-## Administração (tudo pela planilha)
-- **CONFIG**: e-mail e WhatsApp do MAPU, textos de pagamento e política, abrir/fechar inscrições, links de pagamento.
-- **ATIVIDADES**: catálogo (já vem com as 11 atividades-modelo; confira preços e regras antes de publicar).
-- **SAIDAS**: datas livres. Uma linha por saída (data, código da atividade, horário, vagas). Ou use o menu "Adicionar saídas".
-- **RESERVAS / PARTICIPANTES**: preenchidas pelo site. Pagou? Menu "Confirmar pagamento e enviar confirmação".
+## Colocar no ar (uma vez)
+1. Abra a planilha → Extensões → Apps Script.
+2. Cole o conteúdo de `Code.gs` no arquivo `Código.gs` (apague o que estiver lá).
+3. Crie um arquivo HTML chamado `Index` e cole o conteúdo de `Index.html`.
+4. Implantar → Nova implantação → App da Web. Executar como: você. Quem pode acessar: qualquer pessoa. Autorize quando pedir. Copie o link: é a página de reservas (PT/EN/ES).
+
+## Como funciona
+- **Atividades** (aba): preencha uma linha por atividade (nome, duração, dificuldade, idade mínima, preço USD, Ativa = Sim, descrições PT/EN/ES). Só as ativas aparecem para o cliente.
+- O cliente escolhe a atividade, a **data no calendário**, o horário preferido e o número de pessoas. Pode pedir várias atividades de uma vez.
+- Cada atividade pedida vira uma linha na aba **Reservas**, com Status e Pagamento "Pendente". O cliente e o MAPU recebem e-mail.
+- Para confirmar: selecione a linha em Reservas e use o menu **MAPU Atividades → Confirmar reserva da linha selecionada**. Marca "Confirmada" e avisa o cliente. Pagamento: mude a coluna Pagamento para "Pago".
+- **Configuração** (aba): e-mail e WhatsApp do MAPU. Opcionais: "Inscrições abertas" (Sim/Não) e "Instruções de pagamento (PT/EN/ES)".
 
 ## Pendências
-- Incluir mais atividades no guia de atividades (PDF PT/EN/ES) e no catálogo (aba ATIVIDADES). Combinado em 08/12/2026; ainda falta o conteúdo.
+- Incluir mais atividades no guia (PDF PT/EN/ES) e na aba Atividades. Falta o conteúdo.
+- O botão "Reserve online" dos PDFs ainda aponta para o site do Mitch; trocar para o link deste sistema depois de publicado.
