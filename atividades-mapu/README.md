@@ -20,3 +20,6 @@ Planilha: "MAPU Atividades - Reservas" (conta Google do MAPU). A página de rese
 ## Pendências
 - Incluir mais atividades no guia (PDF PT/EN/ES) e na aba Atividades. Falta o conteúdo.
 - O botão "Reserve online" dos PDFs ainda aponta para o site do Mitch; trocar para o link deste sistema depois de publicado.
+
+## Sem o menu Extensões (ex.: iPad)
+Abra script.google.com no navegador, crie um Novo projeto, cole `Code.gs` e crie o arquivo `Index`. O código já aponta para a planilha pelo ID. Nesse caso o menu "Confirmar reserva" não existe: confirme mudando o Status para "Confirmada" na planilha.

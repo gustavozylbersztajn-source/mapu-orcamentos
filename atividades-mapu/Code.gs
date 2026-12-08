@@ -23,7 +23,9 @@ function doGet() {
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
-function ss_() { return SpreadsheetApp.getActive(); }
+const SHEET_ID = '1K6UVSuj9EoRSx8cuzhoI9LZI3i54pWM07itIpUq3MR8';
+// Funciona ligado à planilha (Extensões > Apps Script) ou como projeto avulso em script.google.com.
+function ss_() { return SpreadsheetApp.getActive() || SpreadsheetApp.openById(SHEET_ID); }
 function sh_(n) { return ss_().getSheetByName(n); }
 function tz_() { return ss_().getSpreadsheetTimeZone(); }
 function esc_(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
@@ -147,6 +149,7 @@ function onOpen() {
 
 /** Marca a linha selecionada em Reservas como Confirmada e envia e-mail ao cliente. */
 function confirmSelected() {
+  if (!SpreadsheetApp.getActive()) return; // o menu só existe quando o script está ligado à planilha
   const ui = SpreadsheetApp.getUi(), ws = ss_().getActiveSheet();
   if (ws.getName() !== SH.res) { ui.alert('Selecione uma linha na aba Reservas.'); return; }
   const row = ws.getActiveCell().getRow();
