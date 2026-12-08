@@ -23,3 +23,10 @@ Planilha: "MAPU Atividades - Reservas" (conta Google do MAPU, mapuchilelodge@gma
 
 ## Sem o menu Extensões (ex.: iPad)
 Abra script.google.com no navegador, crie um Novo projeto, cole `Code.gs` e crie o arquivo `Index`. O código já aponta para a planilha pelo ID. Nesse caso o menu "Confirmar reserva" não existe: confirme mudando o Status para "Confirmada" na planilha.
+
+## Estado em 08/12/2026 (para retomar)
+- App publicado na conta do MAPU (mapuchilelodge@gmail.com): página abre (PT/EN/ES), mas dá "sem permissão" ao ler a planilha.
+- Causa: o `SHEET_ID` do `Code.gs` aponta para uma cópia cujo dono é a conta pessoal, não a do MAPU.
+- Falta: refazer a cópia da planilha original logado só como MAPU (aba privada, Arquivo > Fazer uma cópia), trocar o `SHEET_ID` no `Code.gs`, colar no projeto do MAPU e publicar nova versão (Deploy > Manage deployments > lápis > New version).
+- Depois: preencher a aba Atividades, fazer uma reserva de teste e trocar o botão "Reserve online" dos 3 PDFs pelo link do app.
+- Não mexer no projeto "Untitled project" de 26/11 na conta do MAPU (pode ser do sistema do Mitch).
