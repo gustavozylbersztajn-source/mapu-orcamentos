@@ -23,7 +23,7 @@ function doGet() {
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
-const SHEET_ID = '1K6UVSuj9EoRSx8cuzhoI9LZI3i54pWM07itIpUq3MR8';
+const SHEET_ID = '1CX-DxRESVQyEqotrqLmDAwKWclVzc6q88bFUZaX_y28';
 // Funciona ligado à planilha (Extensões > Apps Script) ou como projeto avulso em script.google.com.
 function ss_() { return SpreadsheetApp.getActive() || SpreadsheetApp.openById(SHEET_ID); }
 function sh_(n) { return ss_().getSheetByName(n); }

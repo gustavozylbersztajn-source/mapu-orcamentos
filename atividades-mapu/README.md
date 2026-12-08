@@ -2,7 +2,7 @@
 
 Sistema próprio do MAPU. **Não tem ligação com o sistema do Mitch** (outra planilha, outro script, outra página).
 
-Planilha: "MAPU Atividades - Reservas" (conta Google do MAPU). A página de reservas grava direto nela.
+Planilha: "MAPU Atividades - Reservas" (conta Google do MAPU, mapuchilelodge@gmail.com). A página de reservas grava direto nela.
 
 ## Colocar no ar (uma vez)
 1. Abra a planilha → Extensões → Apps Script.
