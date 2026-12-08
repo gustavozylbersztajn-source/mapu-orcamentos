@@ -14,3 +14,6 @@ Sistema próprio do MAPU. **Não tem ligação com o sistema do Mitch** (outra p
 - **ATIVIDADES**: catálogo (já vem com as 11 atividades-modelo; confira preços e regras antes de publicar).
 - **SAIDAS**: datas livres. Uma linha por saída (data, código da atividade, horário, vagas). Ou use o menu "Adicionar saídas".
 - **RESERVAS / PARTICIPANTES**: preenchidas pelo site. Pagou? Menu "Confirmar pagamento e enviar confirmação".
+
+## Pendências
+- Incluir mais atividades no guia de atividades (PDF PT/EN/ES) e no catálogo (aba ATIVIDADES). Combinado em 08/12/2026; ainda falta o conteúdo.
