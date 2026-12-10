@@ -55,3 +55,12 @@ Aba `TOTAL` soma os 12 meses. A taxa de cartão é DESCONTADA do total pago, nun
   'Nueva reserva', extranet Booking, Airbnb, cartão de registro, orçamento (`*_data.json`), fechamento ONTHEROAD.
   Célula em branco = sem informação (não é zero). Preencher o restante com o que o Gustavo informar.
 - Linha TOTAL RESERVAS (B4 de cada aba) = nº de check-ins do mês.
+
+## Pendências / ideias anotadas
+- [ ] Ver se o Mini Hotel (PMS) consegue incluir ADULTOS/CRIANÇAS no PDF do extrato ("Extrato"/Resumen Cta.) ou em algum relatório
+  exportável de reservas. Hoje o extrato não traz nº de hóspedes, o que obriga a buscar em e-mails, extranets e cartões de registro.
+  (Pedido do Gustavo em 10/12/2026; depende de ele checar as configurações/relatórios do Mini Hotel.)
+- [ ] Preencher hóspedes das reservas ainda em branco (ver linhas 27-29) e confirmar Eden e Cassiana.
+- [ ] Reler pagamentos de 2026 que o rate limit do Dropbox cortou (fev: Alfredo, Elena, Elinie, Maria Carolina, Maria Torquato etc.; MH Cesar/Rodrigo).
+- [ ] Reserva JOB|THIAGO (dez/2026, evento) ainda não lançada.
+- [ ] Conferir print de cancelados do Booking (Gustavo vai mandar) contra as planilhas.
