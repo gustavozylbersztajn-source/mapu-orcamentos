@@ -77,3 +77,8 @@ Aba `TOTAL` soma os 12 meses. A taxa de cartão é DESCONTADA do total pago, nun
 - Arquivos salvos só com openpyxl não têm valores em cache: no iPad/Excel em leitura as fórmulas aparecem 0/vazias.
   Antes de entregar, passar por LibreOffice (`soffice --headless --convert-to xlsx --outdir calc arquivo.xlsx`) e entregar
   a versão recalculada de `calc/` (mantém comentários, listas suspensas e células mescladas).
+
+## Saldo a receber: estadias já realizadas = pagas (regra do Gustavo, 10/12/2026)
+- Reserva com check-out já passado está PAGA por inteiro. Se os comprovantes lidos somam menos que o cobrado, lançar no próximo
+  slot Pago a diferença (fórmula `=ROUND(cobrado − pagamentos anteriores,0)`) com comentário "Informado pelo Gustavo: já paga".
+  Só estadias futuras (ex.: dez/2026 em diante, 2027) mostram saldo a receber de verdade.
