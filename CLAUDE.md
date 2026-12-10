@@ -64,3 +64,11 @@ Aba `TOTAL` soma os 12 meses. A taxa de cartão é DESCONTADA do total pago, nun
 - [ ] Reler pagamentos de 2026 que o rate limit do Dropbox cortou (fev: Alfredo, Elena, Elinie, Maria Carolina, Maria Torquato etc.; MH Cesar/Rodrigo).
 - [ ] Reserva JOB|THIAGO (dez/2026, evento) ainda não lançada.
 - [ ] Conferir print de cancelados do Booking (Gustavo vai mandar) contra as planilhas.
+
+## Estado em 10/12/2026 (para retomar)
+- Entregas atuais em `entregas/`: `BOOKINGS_2026_atualizado.xlsx` e `BOOKINGS_2027.xlsx` (reenviar com SendUserFile quando o Gustavo pedir; ele abre no iPad/Excel).
+- Planilhas já têm: IVA pela boleta, TOTAL COBRADO/LÍQUIDO, origem (lista suspensa) + comissão/taxa automáticas, Pago 1-6, saldo, TOTAL RESERVAS, hóspedes (linhas 27-29), aba 01 com TOTAL CABINS.
+- Hóspedes 2027: Elvira, Macarena, John sem informação (pasta `2. DOCUMENTOS` vazia); Roni 2 adultos + 3 filhas (idades desconhecidas, crianças em branco).
+- Hóspedes 2026: leitura de `2. DOCUMENTOS` em andamento (resultado em `hospedes_a.json` no scratchpad); lançar quando terminar.
+- Juan (2027/01) cancelado: removido da planilha e pasta movida para `_2027/CANCELADAS`.
+- Gustavo quer ir "imputando junto": aceitar números dados de cabeça e marcar como "informado pelo Gustavo".
