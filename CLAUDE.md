@@ -49,3 +49,9 @@ Aba `TOTAL` soma os 12 meses. A taxa de cartão é DESCONTADA do total pago, nun
 ## Reservas canceladas
 - Reserva cancelada sai da planilha BOOKINGS e a pasta vai para `_AAAA/CANCELADAS` (mover só com confirmação do Gustavo).
 - 10/12/2026: JUAN (Booking, Coigue 21-23/01/2027) cancelou; removido da planilha 2027.
+
+## Hóspedes (linhas 27-29 das abas mensais)
+- ADULTOS, CRIANÇAS, TOTAL HÓSPEDES por reserva (fonte no comentário). O extrato PMS NÃO traz nº de hóspedes; vem de e-mail
+  'Nueva reserva', extranet Booking, Airbnb, cartão de registro, orçamento (`*_data.json`), fechamento ONTHEROAD.
+  Célula em branco = sem informação (não é zero). Preencher o restante com o que o Gustavo informar.
+- Linha TOTAL RESERVAS (B4 de cada aba) = nº de check-ins do mês.
