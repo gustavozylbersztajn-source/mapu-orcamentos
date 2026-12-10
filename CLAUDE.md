@@ -27,3 +27,12 @@ Aba `TOTAL` soma os 12 meses. A taxa de cartão é DESCONTADA do total pago, nun
   estrangeiro) e marcar como "IVA a confirmar – sem boleta" (comentário na célula do nome).
 - Rotina: revisar as planilhas periodicamente (reler `5. PAGAMENTOS` e `6. BOLETAS`) e atualizar o que foi fechado.
 - Em 10/12/2026, sem boleta: DUDU, JUAN, JAIME, VERONICA, ROMI, MARIA JOSE (2027). Boleta parcial (só o 1º pagamento): CHRISTOPHE, FLAVIA, RICARDO, FABIO, JEREMY, MAX.
+
+## Pasta `3. RESERVA` = histórico/follow-up da reserva
+- Gustavo salva ali PDFs sequenciais do avanço de cada reserva (quando foi gerada, se foi paga, mudanças). Ler TODOS, do mais
+  antigo ao mais recente; o mais recente manda (cabana, datas, valor). Também mostram a ORIGEM da reserva.
+
+## Origem e comissão (decidido em 10/12/2026)
+- Cada reserva tem linha de ORIGEM (Mini Hotel = sistema próprio/direto, Airbnb ou Booking) e linha de COMISSÃO DA PLATAFORMA,
+  descontada no TOTAL LÍQUIDO (como a taxa de cartão). Airbnb/Booking: repasse (payout) é líquido da comissão.
+- Controle de pagamentos: linhas Pago 1..Pago 6 (data no comentário), Total pago, Saldo a receber (cobrado − pago).
