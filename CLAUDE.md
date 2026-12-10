@@ -23,7 +23,7 @@ Aba `TOTAL` soma os 12 meses. A taxa de cartão é DESCONTADA do total pago, nun
 
 ## Reservas ainda em aberto (boleta/factura pendente)
 - Gustavo só emite boleta/factura DEPOIS de receber o pagamento. Reserva sem boleta (ou com boleta parcial) não está
-  "fechada": IVA, valores e pagamentos são **provisórios**. Nesses casos, usar o IVA presumido (19% se chileno, 0 se
-  estrangeiro) e marcar como "IVA provisório – sem boleta" (comentário na célula do nome).
+  "fechada": IVA, valores e pagamentos estão **a confirmar**. Nesses casos, usar o IVA presumido (19% se chileno, 0 se
+  estrangeiro) e marcar como "IVA a confirmar – sem boleta" (comentário na célula do nome).
 - Rotina: revisar as planilhas periodicamente (reler `5. PAGAMENTOS` e `6. BOLETAS`) e atualizar o que foi fechado.
 - Em 10/12/2026, sem boleta: DUDU, JUAN, JAIME, VERONICA, ROMI, MARIA JOSE (2027). Boleta parcial (só o 1º pagamento): CHRISTOPHE, FLAVIA, RICARDO, FABIO, JEREMY, MAX.
