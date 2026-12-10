@@ -36,3 +36,7 @@ Aba `TOTAL` soma os 12 meses. A taxa de cartão é DESCONTADA do total pago, nun
 - Cada reserva tem linha de ORIGEM (Mini Hotel = sistema próprio/direto, Airbnb ou Booking) e linha de COMISSÃO DA PLATAFORMA,
   descontada no TOTAL LÍQUIDO (como a taxa de cartão). Airbnb/Booking: repasse (payout) é líquido da comissão.
 - Controle de pagamentos: linhas Pago 1..Pago 6 (data no comentário), Total pago, Saldo a receber (cobrado − pago).
+
+## Dica para presumir IVA quando ainda não há boleta
+- Telefone do hóspede com +56 = chileno → normalmente boleta AFECTA (19%). Chileno é afecto; estrangeiro é exento.
+- Isso só vale como presunção ("IVA a confirmar"); a boleta emitida manda.
