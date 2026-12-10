@@ -72,3 +72,8 @@ Aba `TOTAL` soma os 12 meses. A taxa de cartão é DESCONTADA do total pago, nun
 - Hóspedes 2026: leitura de `2. DOCUMENTOS` em andamento (resultado em `hospedes_a.json` no scratchpad); lançar quando terminar.
 - Juan (2027/01) cancelado: removido da planilha e pasta movida para `_2027/CANCELADAS`.
 - Gustavo quer ir "imputando junto": aceitar números dados de cabeça e marcar como "informado pelo Gustavo".
+
+## Entrega: sempre arquivos recalculados
+- Arquivos salvos só com openpyxl não têm valores em cache: no iPad/Excel em leitura as fórmulas aparecem 0/vazias.
+  Antes de entregar, passar por LibreOffice (`soffice --headless --convert-to xlsx --outdir calc arquivo.xlsx`) e entregar
+  a versão recalculada de `calc/` (mantém comentários, listas suspensas e células mescladas).
