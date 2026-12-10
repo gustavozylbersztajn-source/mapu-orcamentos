@@ -88,3 +88,14 @@ Aba `TOTAL` soma os 12 meses. A taxa de cartão é DESCONTADA do total pago, nun
   estadia passada (ex.: Matt +10.000, Renata +50.000, Maria Esther +35.000; pagamentos em USD/EUR sem valor em CLP), o valor
   lançado por ele na planilha manda; a diferença vem de comprovante não lido/câmbio/boleta emitida depois. Não tratar como dívida.
 - Mesmo assim, ao ler comprovantes, registrar a diferença no comentário em vez de abrir saldo a receber.
+
+## Pendência: conferir cobrado × recebido × boletas (decidido em 10/12/2026)
+- Para estadias realizadas, o valor da reserva, o total já recebido e as boletas/facturas deveriam ser IGUAIS. Hoje não são em todas.
+  Os complementos "Informado pelo Gustavo: já paga" na planilha 2026 só zeram o saldo; NÃO resolvem a divergência.
+- Divergências abertas (cobrado / comprovantes lidos / boletas): Matt 1.300.000/1.290.000/1.290.000; Renata 1.560.000/1.510.000/1.510.000
+  (USD/EUR convertidos); Maria Esther 900.000/270.000/865.000; Christophe 1.525.000/381.250/381.250; Ricardo 1.688.000/420.000/420.000;
+  Flavia 1.525.000/1.525.000/1.137.580; Tulio 13.492.922/13.523.000; Laura 12.483.267/9.875.590/12.915.590.
+  Comprovantes não lidos: fev (Emilia, Alfredo, Elena, Torquato, Elinie, e parte de Aurelio, Hernan, Agostina, Maria Esther, Juan Pablo,
+  Juan Felipe, Bárbara) e abril (MH Cesar, MH Rodrigo).
+- Plano quando o Gustavo for atualizando: ele passa os valores corretos; reler comprovantes pendentes; opcional: linhas
+  TOTAL BOLETAS/FACTURAS e DIFERENÇA em cada reserva. Gustavo prefere ir passando as informações aos poucos.
