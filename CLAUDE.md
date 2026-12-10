@@ -26,7 +26,7 @@ Aba `TOTAL` soma os 12 meses. A taxa de cartão é DESCONTADA do total pago, nun
   "fechada": IVA, valores e pagamentos estão **a confirmar**. Nesses casos, usar o IVA presumido (19% se chileno, 0 se
   estrangeiro) e marcar como "IVA a confirmar – sem boleta" (comentário na célula do nome).
 - Rotina: revisar as planilhas periodicamente (reler `5. PAGAMENTOS` e `6. BOLETAS`) e atualizar o que foi fechado.
-- Em 10/12/2026, sem boleta: DUDU, JUAN, JAIME, VERONICA, ROMI, MARIA JOSE (2027). Boleta parcial (só o 1º pagamento): CHRISTOPHE, FLAVIA, RICARDO, FABIO, JEREMY, MAX.
+- Em 10/12/2026, sem boleta: DUDU, JAIME, VERONICA, ROMI, MARIA JOSE (2027). Boleta parcial (só o 1º pagamento): CHRISTOPHE, FLAVIA, RICARDO, FABIO, JEREMY, MAX.
 
 ## Pasta `3. RESERVA` = histórico/follow-up da reserva
 - Gustavo salva ali PDFs sequenciais do avanço de cada reserva (quando foi gerada, se foi paga, mudanças). Ler TODOS, do mais
@@ -45,3 +45,7 @@ Aba `TOTAL` soma os 12 meses. A taxa de cartão é DESCONTADA do total pago, nun
 - Sempre bater a comissão de cada reserva Booking/Airbnb com o documento da reserva (extranet/confirmação em `3. RESERVA`
   e payout em `5. PAGAMENTOS`). Fórmula padrão na planilha: Booking 15% do subtotal; Airbnb 0 (valor lançado = repasse líquido).
   Substituir pelo valor real do documento quando houver, e marcar "comissão confirmada" no comentário.
+
+## Reservas canceladas
+- Reserva cancelada sai da planilha BOOKINGS e a pasta vai para `_AAAA/CANCELADAS` (mover só com confirmação do Gustavo).
+- 10/12/2026: JUAN (Booking, Coigue 21-23/01/2027) cancelou; removido da planilha 2027.
