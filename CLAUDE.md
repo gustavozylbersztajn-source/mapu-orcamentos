@@ -40,3 +40,8 @@ Aba `TOTAL` soma os 12 meses. A taxa de cartão é DESCONTADA do total pago, nun
 ## Dica para presumir IVA quando ainda não há boleta
 - Telefone do hóspede com +56 = chileno → normalmente boleta AFECTA (19%). Chileno é afecto; estrangeiro é exento.
 - Isso só vale como presunção ("IVA a confirmar"); a boleta emitida manda.
+
+## Rotina: conferir comissão das plataformas
+- Sempre bater a comissão de cada reserva Booking/Airbnb com o documento da reserva (extranet/confirmação em `3. RESERVA`
+  e payout em `5. PAGAMENTOS`). Fórmula padrão na planilha: Booking 15% do subtotal; Airbnb 0 (valor lançado = repasse líquido).
+  Substituir pelo valor real do documento quando houver, e marcar "comissão confirmada" no comentário.
