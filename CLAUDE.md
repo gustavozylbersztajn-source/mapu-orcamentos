@@ -82,3 +82,9 @@ Aba `TOTAL` soma os 12 meses. A taxa de cartão é DESCONTADA do total pago, nun
 - Reserva com check-out já passado está PAGA por inteiro. Se os comprovantes lidos somam menos que o cobrado, lançar no próximo
   slot Pago a diferença (fórmula `=ROUND(cobrado − pagamentos anteriores,0)`) com comentário "Informado pelo Gustavo: já paga".
   Só estadias futuras (ex.: dez/2026 em diante, 2027) mostram saldo a receber de verdade.
+
+## Divergências: confiar nos valores do Gustavo (10/12/2026)
+- Gustavo afirma que as reservas realizadas estão em dia, sem divergência. Se comprovante, boleta e planilha não batem em
+  estadia passada (ex.: Matt +10.000, Renata +50.000, Maria Esther +35.000; pagamentos em USD/EUR sem valor em CLP), o valor
+  lançado por ele na planilha manda; a diferença vem de comprovante não lido/câmbio/boleta emitida depois. Não tratar como dívida.
+- Mesmo assim, ao ler comprovantes, registrar a diferença no comentário em vez de abrir saldo a receber.
